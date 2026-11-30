@@ -111,6 +111,9 @@ public class EmployeeRepositoryImple implements EmployeeRepository {
 
     @Override
     public int total() {
-        return 0;
+        return employees.stream()
+                .mapToInt(e -> e.getSalary())
+                .sum();
+
     }
 }
