@@ -16,4 +16,6 @@ public interface EmployeeRepository {
 //    Создать метод который будет искать всех сотрудников и сохранять их файл при условии что должность
 //    этих сотрудников менеджеры и увеличивать им зарплату назначение передан через аргумент
     void findEmpFileMenagerSalary(int salary) throws IOException;
+
+    int total();
 }

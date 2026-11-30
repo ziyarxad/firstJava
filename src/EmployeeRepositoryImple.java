@@ -108,4 +108,9 @@ public class EmployeeRepositoryImple implements EmployeeRepository {
         fileWriter.flush();
         fileWriter.close();
     }
+
+    @Override
+    public int total() {
+        return 0;
+    }
 }
