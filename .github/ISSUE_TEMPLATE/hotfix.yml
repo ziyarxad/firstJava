@@ -1,0 +1,65 @@
+name: Hotfix / Срочный баг
+description: Сообщить о критической ошибке в продакшене, требующей немедленного исправления
+title: "[HOTFIX]: "
+labels: ["hotfix", "critical", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **Внимание:** Используйте этот шаблон только для критических проблем в продакшене (падение сервиса, потеря данных, поломка ключевой функциональности).
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Уровень критичности
+      options:
+        - "Blocker (Сервис полностью недоступен)"
+        - "Critical (Сломан ключевой сценарий, нет обходного пути)"
+        - "Major (Серьезная ошибка, но есть временное решение)"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Окружение / Версия
+      description: Где воспроизводится проблема?
+      placeholder: "Например: Production, v2.4.1, iOS 17"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Описание проблемы
+      description: Кратко опишите, что именно сломалось и как это влияет на пользователей.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги для воспроизведения
+      placeholder: |
+        1. Перейти на '...'
+        2. Нажать на '...'
+        3. Увидеть ошибку
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи, скриншоты или ссылки на мониторинг
+      description: Приложите трейсы ошибок (Sentry, Grafana, консоль браузера).
+      render: shell
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Чек-лист перед отправкой
+      options:
+        - label: Я проверил, что такой задачи еще нет в списке открытых Issues
+          required: true
+        - label: Проблема воспроизводится на актуальной версии в продакшене
+          required: true

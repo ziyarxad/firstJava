@@ -34,10 +34,10 @@ public class Main {
 //        System.out.println(findPhonesMax);
 //        int findTotal = phonesRepositoryImple.findTotalPricePhone();
 //        System.out.println(findTotal);
-        Employee employee = new Employee(1, "Dimitriy", 2000,"menager");
-        Employee employee1 = new Employee(2, "Sasha", 1000,"Boss");
-        Employee employee2 = new Employee(3, "Mixail", 3000,"Admin");
-        Employee employee3 = new Employee(4, "Nikita", 4000,"Emp");
+        Employee employee = new Employee(1, "Dimitriy", 2000, "menager");
+        Employee employee1 = new Employee(2, "Sasha", 1000, "Boss");
+        Employee employee2 = new Employee(3, "Mixail", 3000, "Admin");
+        Employee employee3 = new Employee(4, "Nikita", 4000, "Emp");
         ArrayList<Employee> employeeArrayList = new ArrayList<>();
         employeeArrayList.add(employee);
         employeeArrayList.add(employee1);
@@ -49,7 +49,38 @@ public class Main {
 //        int findThreeZeroINsalary = employeeRepositoryImple.findTotalSalaryHaveThree0();
 //        System.out.println(findThreeZeroINsalary);
 //        employeeRepositoryImple.findTotalSalaryFileAvgBalance();
-        employeeRepositoryImple.findEmpFileMenagerSalary(2);
-
+//        employeeRepositoryImple.findEmpFileMenagerSalary(2);
+        Game game = new Game(1, "mamapapa", 10, 18);
+        Game game1 = new Game(2, "Rdr2", 80, 18);
+        Game game2 = new Game(3, "Foraest", 40, 15);
+        Game game3 = new Game(4, "Fifa", 110, 11);
+        ArrayList<Game> gameArrayList = new ArrayList<>();
+        gameArrayList.add(game);
+        gameArrayList.add(game1);
+        gameArrayList.add(game2);
+        gameArrayList.add(game3);
+        GameRepositoryImple gameRepositoryImple = new GameRepositoryImple(gameArrayList);
+//        List<Game> findAge = gameRepositoryImple.findCompAge(11,18);
+//        System.out.println(findAge);
+//        List<Game> findReverseGameHaveAB = gameRepositoryImple.findReverseCenterAB();
+//        System.out.println(findReverseGameHaveAB);
+//        Game findmaxNamePrice100 = gameRepositoryImple.findNamePrice100();
+//        System.out.println(findmaxNamePrice100);
+//        Game findMinPrceNAme5 = gameRepositoryImple.findMinPriceGame();
+//        System.out.println(findMinPrceNAme5);
+//        Game findDuble = gameRepositoryImple.findDubleThreezeroprice();
+//        System.out.println(findDuble);
+        Books books = new Books(1, "Book1", -100, "koshka", 5);
+        Books books1 = new Books(2, "Book2", 80, "Money", 44);
+        Books books2 = new Books(3, "Book3", 66, "King", 22);
+        Books books3 = new Books(4, "Book4", 40, "Phone", 10);
+        ArrayList<Books> booksArrayList = new ArrayList<>();
+        booksArrayList.add(books);
+        booksArrayList.add(books1);
+        booksArrayList.add(books2);
+        booksArrayList.add(books3);
+        BooksRepositoryImple booksRepositoryImple = new BooksRepositoryImple(booksArrayList);
+//        List<Books> findGenreNegativePrice = booksRepositoryImple.findGenreNegativePrice("koshka");
+//        System.out.println(findGenreNegativePrice);
     }
 }

@@ -114,6 +114,5 @@ public class EmployeeRepositoryImple implements EmployeeRepository {
         return employees.stream()
                 .mapToInt(e -> e.getSalary())
                 .sum();
-
     }
 }
