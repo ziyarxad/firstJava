@@ -1,0 +1,54 @@
+name: Feature Request / Новая фича
+description: Предложить новую функциональность или улучшение существующей
+title: "[FEAT]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за идею! Пожалуйста, опишите задачу максимально подробно, чтобы команда могла оценить её ценность и сложность.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Категория
+      options:
+        - "UI/UX (Интерфейс и дизайн)"
+        - "API / Backend"
+        - "Производительность"
+        - "Интеграции"
+        - "Другое"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую проблему решает эта фича?
+      description: Опишите боль пользователя или текущее ограничение системы (User Story).
+      placeholder: "Как [роль], я хочу [действие], чтобы [результат]..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение
+      description: Как именно это должно работать? Приложите ссылки на макеты (Figma), если есть.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Рассмотренные альтернативы
+      description: Есть ли обходные пути или другие способы решения этой задачи сейчас?
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Критерии приемки (Acceptance Criteria)
+      description: По каким признакам мы поймем, что задача выполнена верно?
+      placeholder: |
+        - [ ] Пользователь может нажать кнопку X
+        - [ ] Данные сохраняются в базу
