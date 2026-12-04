@@ -82,5 +82,7 @@ public class Main {
         BooksRepositoryImple booksRepositoryImple = new BooksRepositoryImple(booksArrayList);
 //        List<Books> findGenreNegativePrice = booksRepositoryImple.findGenreNegativePrice("koshka");
 //        System.out.println(findGenreNegativePrice);
+        int findPages = booksRepositoryImple.findCountPagesNo100();
+        System.out.println(findPages);
     }
 }

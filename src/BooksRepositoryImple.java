@@ -1,3 +1,6 @@
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,5 +24,35 @@ public class BooksRepositoryImple implements BooksRepository {
             }
         }
         return result;
+    }
+
+    //    Создать метод который будет находить книги по определённому автору общая количество страниц этих книг не должно превышать 100 страниц
+    @Override
+    public int findCountPagesNo100() {
+        int count = 0;
+        for (int i = 0; i < books.size(); i++) {
+            if (books.get(i).getPage() < 100) {
+                count++;
+            }
+        }
+        return count;
+    }
+//    Создать метод который будет находить общее количество книг по определённому автору записывать её файл при этом каждую книгу в свой собственный файл
+
+    @Override
+    public void findCountBookfile(String name) throws IOException {
+        int count = 0;
+        for (int i = 0; i < books.size(); i++) {
+            if (books.get(i).getName().equals(name)) {
+                count++;
+            }
+            File file = new File("New");
+            FileWriter fileWriter = new FileWriter(file);
+            fileWriter.write(books.get(i).getName() + "\n");
+            fileWriter.flush();
+            fileWriter.close();
+        }
+        System.out.println("Count: " + count);
+
     }
 }
