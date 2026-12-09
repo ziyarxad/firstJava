@@ -53,6 +53,17 @@ public class BooksRepositoryImple implements BooksRepository {
             fileWriter.close();
         }
         System.out.println("Count: " + count);
-
     }
+
+    @Override
+    public int findTotalFirstLastBook(String name) {
+        int total = 0;
+        for (int i = 0; i < books.size(); i++) {
+            if (books.get(i).getName().startsWith(name) && books.get(i).getName().endsWith(name)) {
+                total = total + books.get(i).getPrice();
+            }
+        }
+        return total;
+    }
+
 }
