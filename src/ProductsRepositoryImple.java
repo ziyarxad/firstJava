@@ -111,4 +111,27 @@ public class ProductsRepositoryImple implements ProductsRepository {
         }
         return result;
     }
+
+    @Override
+    public List<Products> findReversePriceIfinPrice() {
+        List<Products> result = new ArrayList<>();
+        for (int i = 0; i < products.size(); i++) {
+            String price = products.get(i).getPrice() + "";
+            int count = 0;
+            for (int j = 0; j < price.length(); j++) {
+                if (Character.isDigit(price.charAt(j))) {
+                    count++;
+                }
+            }
+            if (count == 2) {
+                String empty = "";
+                for (int j = price.length() - 1; j >= 0; j--) {
+                    empty = empty + price.charAt(j);
+                }
+                products.get(i).setPrice(Integer.parseInt(empty));
+                result.add(products.get(i));
+            }
+        }
+        return result;
+    }
 }

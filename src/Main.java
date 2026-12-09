@@ -106,7 +106,7 @@ public class Main {
 //        System.out.println(findProductHaveAB);
 //        List<Store> findProductReverseIfAAelseAAA = new ArrayList<>();
 //        System.out.println(findProductReverseIfAAelseAAA);
-        Products products = new Products(1, "Iphone12", 550, false);
+        Products products = new Products(1, "Iphone12", 23, false);
         Products products1 = new Products(2, "Iphone1", 600, false);
         Products products2 = new Products(3, "Iphone", 700, false);
         Products products3 = new Products(4, "Ipaaahone1545", 800, true);
@@ -126,6 +126,7 @@ public class Main {
 //        System.out.println(findProductReverseHavePrice3);
 //        List<Products> findProductReverseNameAB = productsRepositoryImple.findReverseNameThreeAandBmore();
 //        System.out.println(findProductReverseNameAB);
-
+        List<Products> findProductReversePrice = productsRepositoryImple.findReversePriceIfinPrice();
+        System.out.println(findProductReversePrice);
     }
 }
