@@ -106,10 +106,10 @@ public class Main {
 //        System.out.println(findProductHaveAB);
 //        List<Store> findProductReverseIfAAelseAAA = new ArrayList<>();
 //        System.out.println(findProductReverseIfAAelseAAA);
-        Products products = new Products(1, "Iphone12", 23, false);
-        Products products1 = new Products(2, "Iphone1", 600, false);
-        Products products2 = new Products(3, "Iphone", 700, false);
-        Products products3 = new Products(4, "Ipaaahone1545", 800, true);
+        Products products = new Products(1, "Iphone123", 23, false);
+        Products products1 = new Products(2, "Iphone123", 600, false);
+        Products products2 = new Products(3, "Iphone323", 700, false);
+        Products products3 = new Products(4, "Ipahone1", -800, true);
         ArrayList<Products> productsArrayList = new ArrayList<>();
         productsArrayList.add(products);
         productsArrayList.add(products1);
@@ -126,7 +126,16 @@ public class Main {
 //        System.out.println(findProductReverseHavePrice3);
 //        List<Products> findProductReverseNameAB = productsRepositoryImple.findReverseNameThreeAandBmore();
 //        System.out.println(findProductReverseNameAB);
-        List<Products> findProductReversePrice = productsRepositoryImple.findReversePriceIfinPrice();
-        System.out.println(findProductReversePrice);
+//        List<Products> findProductReversePrice = productsRepositoryImple.findReversePriceIfinPrice();
+//        System.out.println(findProductReversePrice);
+//        int countNegativePriceNameThreee = productsRepositoryImple.findCountProductNegativePriceNameThree();
+//        System.out.println(countNegativePriceNameThreee);
+//        List<Products> findPriceNameAB = productsRepositoryImple.findProductPriceNameAB();
+//        System.out.println(findPriceNameAB);
+//        List<Products> findMaxPriceReverseName = productsRepositoryImple.findMaxProductPriceReverseNameThreeCharacter();
+//        System.out.println(findMaxPriceReverseName);
+//        int findAveragePriceNameCharacterThree = productsRepositoryImple.findAveragePriceNameThree();
+//        System.out.println(findAveragePriceNameCharacterThree);
+
     }
 }

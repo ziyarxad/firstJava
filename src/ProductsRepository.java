@@ -18,4 +18,14 @@ public interface ProductsRepository {
 
     List<Products> findReversePriceIfinPrice();
 
+    //    Создать метод который будет возвращать количество продуктов с отрицательной ценой и в имени которых есть три цифры
+    int findCountProductNegativePriceNameThree();
+
+    //    Создать метод который будет искать все продукты чья цена будет четной и ставить эту цену вместо каждой буквы А и Б
+    List<Products> findProductPriceNameAB();
+
+    //Создать метод который будет находить самый дорогой продукт и перевернуть эту цену наоборот при условия что в имени есть три цифры и Болле
+    List<Products> findMaxProductPriceReverseNameThreeCharacter();
+//    Создать метод который будет искать среднее значение всех прдуктов в которых. название есть три цифр
+    int findAveragePriceNameThree();
 }

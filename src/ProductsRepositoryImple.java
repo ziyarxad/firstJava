@@ -134,4 +134,103 @@ public class ProductsRepositoryImple implements ProductsRepository {
         }
         return result;
     }
+
+    //Создать метод который будет возвращать количество продуктов с отрицательной ценой и в имени которых есть три цифры
+    @Override
+    public int findCountProductNegativePriceNameThree() {
+        int count = 0;
+        int countP = 0;
+        for (int i = 0; i < products.size(); i++) {
+            int countN = 0;
+            if (products.get(i).getPrice() < 0) {
+                countP++;
+            }
+            String name = products.get(i).getName();
+            for (int j = 0; j < name.length(); j++) {
+                if (Character.isDigit(name.charAt(j))) {
+                    countN++;
+                }
+            }
+            if (countN == 3) {
+                count++;
+            }
+        }
+        return count + countP;
+    }
+
+    //Создать метод который будет искать все продукты чья цена будет четной и ставить эту цену вместо каждой буквы А и Б
+    @Override
+    public List<Products> findProductPriceNameAB() {
+        List<Products> result = new ArrayList<>();
+        for (int i = 0; i < products.size(); i++) {
+            int price = products.get(i).getPrice();
+            if (price % 2 == 0) {
+                String name = products.get(i).getName();
+                String empty = "";
+                for (int j = 0; j < name.length(); j++) {
+                    if (name.charAt(j) == 'a' || name.charAt(j) == 'b') {
+                        empty = empty + price;
+                    } else {
+                        empty = empty + name.charAt(j);
+                    }
+                }
+                products.get(i).setName(empty);
+                result.add(products.get(i));
+            }
+        }
+        return result;
+    }
+//Создать метод который будет находить самый дорогой продукт и перевернуть эту цену наоборот при условия что в имени есть три цифры и Болле
+
+    @Override
+    public List<Products> findMaxProductPriceReverseNameThreeCharacter() {
+        List<Products> result = new ArrayList<>();
+        Products maxPrice = null;
+        int max = 0;
+        for (int i = 0; i < products.size(); i++) {
+            if (products.get(i).getPrice() > max) {
+                max = products.get(i).getPrice();
+                maxPrice = products.get(i);
+            }
+
+            String name = products.get(i).getName();
+            int count = 0;
+            for (int j = 0; j < name.length(); j++) {
+                if (Character.isDigit(name.charAt(j))) {
+                    count++;
+                }
+            }
+            if (count == 3) {
+                String price = maxPrice.getPrice() + "";
+                String empty = "";
+                for (int j = price.length() - 1; j >= 0; j--) {
+                    empty = empty + price.charAt(j);
+                }
+                products.get(i).setName(empty);
+                result.add(products.get(i));
+            }
+        }
+        return result;
+    }
+
+    //    Создать метод который будет искать среднее значение всех прдуктов в которых. название есть три цифр
+    @Override
+    public int findAveragePriceNameThree() {
+        int total = 0;
+        int amount = 0;
+        for (int i = 0; i < products.size(); i++) {
+            String name = products.get(i).getName();
+            int count = 0;
+            for (int j = 0; j < name.length(); j++) {
+                if (Character.isDigit(name.charAt(j))) {
+                    count++;
+                }
+            }
+            if (count == 3) {
+                total = total + products.get(i).getPrice();
+                amount++;
+            }
+        }
+        return total / amount;
+    }
 }
