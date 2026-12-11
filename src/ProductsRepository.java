@@ -28,4 +28,6 @@ public interface ProductsRepository {
     List<Products> findMaxProductPriceReverseNameThreeCharacter();
 //    Создать метод который будет искать среднее значение всех прдуктов в которых. название есть три цифр
     int findAveragePriceNameThree();
+
+    int findTotalPriceProductPriceIvent();
 }

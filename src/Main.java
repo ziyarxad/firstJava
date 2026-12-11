@@ -136,6 +136,7 @@ public class Main {
 //        System.out.println(findMaxPriceReverseName);
 //        int findAveragePriceNameCharacterThree = productsRepositoryImple.findAveragePriceNameThree();
 //        System.out.println(findAveragePriceNameCharacterThree);
-
+        int findPriceIventTotal = productsRepositoryImple.findTotalPriceProductPriceIvent();
+        System.out.println(findPriceIventTotal);
     }
 }

@@ -233,4 +233,22 @@ public class ProductsRepositoryImple implements ProductsRepository {
         }
         return total / amount;
     }
+
+    @Override
+    public int findTotalPriceProductPriceIvent() {
+        int total = 0;
+        int amount = 0;
+        for (int i = 0; i < products.size(); i++) {
+            String price = products.get(i).getPrice() + "";
+            for (int j = 0; j < price.length(); j++) {
+                if (Character.isDigit(price.charAt(j))) {
+                    amount++;
+                }
+            }
+            if (amount % 2 == 0) {
+                total = total + products.get(i).getPrice();
+            }
+        }
+        return total;
+    }
 }
