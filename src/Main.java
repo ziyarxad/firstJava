@@ -106,10 +106,10 @@ public class Main {
 //        System.out.println(findProductHaveAB);
 //        List<Store> findProductReverseIfAAelseAAA = new ArrayList<>();
 //        System.out.println(findProductReverseIfAAelseAAA);
-        Products products = new Products(1, "Iphone123", 23, false);
-        Products products1 = new Products(2, "Iphone123", 600, false);
+        Products products = new Products(1, "Iphone123", 230, false);
+        Products products1 = new Products(2, "Iphone123", 630, false);
         Products products2 = new Products(3, "Iphone323", 700, false);
-        Products products3 = new Products(4, "Ipahone1", -800, true);
+        Products products3 = new Products(4, "Ipahone1", 1000, true);
         ArrayList<Products> productsArrayList = new ArrayList<>();
         productsArrayList.add(products);
         productsArrayList.add(products1);
@@ -136,7 +136,18 @@ public class Main {
 //        System.out.println(findMaxPriceReverseName);
 //        int findAveragePriceNameCharacterThree = productsRepositoryImple.findAveragePriceNameThree();
 //        System.out.println(findAveragePriceNameCharacterThree);
-        int findPriceIventTotal = productsRepositoryImple.findTotalPriceProductPriceIvent();
-        System.out.println(findPriceIventTotal);
+//        int findPriceIventTotal = productsRepositoryImple.findTotalPriceProductPriceIvent();
+//        System.out.println(findPriceIventTotal);
+//        List<Products> findPriceReverseDelete0 = productsRepositoryImple.findIdPriceReverseDeleteZero(2);
+//        System.out.println(findPriceReverseDelete0);
+//        int findPriceHaveThreeZeroNameHaveThreeOrMoreThree = productsRepositoryImple.findTotalPriceProductPriceHaveThreeZero();
+//        System.out.println(findPriceHaveThreeZeroNameHaveThreeOrMoreThree);
+//        int findFirstPartNameHaveEven = productsRepositoryImple.findAmountProductNameFirstPartHaveEven();
+//        System.out.println(findFirstPartNameHaveEven);
+//        List<Products> findMaxMin = productsRepositoryImple.findMaxMinAddPrice(300,1000,10);
+//        System.out.println(findMaxMin);
+        List<Products> findFirstLast = productsRepositoryImple.findByFirstLast("I", "1");
+        System.out.println(findFirstLast);
+
     }
 }

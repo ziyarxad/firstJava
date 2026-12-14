@@ -34,6 +34,7 @@ public class ProductsRepositoryImple implements ProductsRepository {
     }
 //Создать метод который будет находить общее количество продуктов при половине которых есть его A и два числа
 
+
     @Override
     public int findProductCountFirstPartA() {
         int count = 0;
@@ -250,5 +251,103 @@ public class ProductsRepositoryImple implements ProductsRepository {
             }
         }
         return total;
+    }
+
+    //Первый метод будет возвращать продукт по айди  при этом его цена будет перевёрнута удалены все нули
+    @Override
+    public List<Products> findIdPriceReverseDeleteZero(int id) {
+        List<Products> result = new ArrayList<>();
+        for (int i = 0; i < products.size(); i++) {
+            if (products.get(i).getId() == id) {
+                String price = products.get(i).getPrice() + "";
+                String empty = "";
+                for (int j = price.length() - 1; j >= 0; j--) {
+                    if (price.charAt(j) != '0') {
+                        empty = empty + price.charAt(j);
+                    }
+                }
+                products.get(i).setPrice(Integer.parseInt(empty));
+                result.add(products.get(i));
+            }
+        }
+        return result;
+    }
+
+    //Метод который будет возвращать все продукты по определённому диапазону и увеличить price назначение переданные через аргумент из каких продуктов нет выкидывать исключения
+    @Override
+    public List<Products> findMaxMinAddPrice(int min, int max, int price) {
+        List<Products> result = new ArrayList<>();
+        for (int i = 0; i < products.size(); i++) {
+            if (products.get(i).getPrice() > min && products.get(i).getPrice() < max) {
+                products.get(i).setPrice(products.get(i).getPrice() * price);
+                result.add(products.get(i));
+            }
+
+        }
+        if (result.isEmpty()) {
+            throw new IllegalArgumentException("Products not found " + min + ", " + max);
+        }
+        return result;
+    }
+
+    //    Создать метод который будет находить общую сумму всех продуктов чья цена
+//    будет содержать три нуля в любом месте а в названии будет три или более цифр
+    @Override
+    public int findTotalPriceProductPriceHaveThreeZero() {
+        int total = 0;
+        for (int i = 0; i < products.size(); i++) {
+            int countN = 0;
+            String name = products.get(i).getName();
+            for (int j = 0; j < name.length(); j++) {
+                if (Character.isDigit(name.charAt(j))) {
+                    countN++;
+                }
+            }
+            int countP = 0;
+            String price = products.get(i).getPrice() + "";
+            for (int j = 0; j < price.length(); j++) {
+                if (price.charAt(j) == '0') {
+                    countP++;
+                }
+            }
+
+            if (countN == 3 && countP == 3) {
+                total = total + products.get(i).getPrice();
+            }
+        }
+        return total;
+    }
+//    Создать метку который будет находить количество продуктов название первой половине которого есть четное количество цифр и возвращать это значения
+
+    @Override
+    public int findAmountProductNameFirstPartHaveEven() {
+        int amount = 0;
+        for (int i = 0; i < products.size(); i++) {
+            String firstPart = products.get(i).getName().substring(0, products.get(i).getName().length() / 2);
+            int countF = 0;
+            for (int j = 0; j < firstPart.length(); j++) {
+                if (Character.isDigit(firstPart.charAt(j))) {
+                    countF++;
+                }
+            }
+            if (countF % 2 == 0) {
+                amount++;
+            }
+        }
+        return amount;
+    }
+
+    @Override
+    public List<Products> findByFirstLast(String first, String last) {
+        List<Products> products1 = new ArrayList<>();
+        for (Products products2 : products) {
+            if (products2.getName().startsWith(first) && products2.getName().endsWith(last)) {
+                products1.add(products2);
+            }
+        }
+        if (products1.isEmpty()) {
+            throw new IllegalArgumentException("Products not found with " + first + " - " + last);
+        }
+        return products1;
     }
 }

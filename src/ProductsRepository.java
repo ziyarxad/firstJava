@@ -2,7 +2,7 @@ import java.util.List;
 
 public interface ProductsRepository {
     //    Создать репозиторий для продукта который будет находить все продукты на которого будем находиться в определённых диапазоне а имени будет три числа
-    List<Products> findProductMaxMinName(int min, int max);
+    List<Products> findProductMaxMinName(int min, int max );
 
     //    Создать метод который будет находить общее количество продуктов при половине которых есть его A и два числа
     int findProductCountFirstPartA();
@@ -26,8 +26,25 @@ public interface ProductsRepository {
 
     //Создать метод который будет находить самый дорогой продукт и перевернуть эту цену наоборот при условия что в имени есть три цифры и Болле
     List<Products> findMaxProductPriceReverseNameThreeCharacter();
-//    Создать метод который будет искать среднее значение всех прдуктов в которых. название есть три цифр
+
+    //    Создать метод который будет искать среднее значение всех прдуктов в которых. название есть три цифр
     int findAveragePriceNameThree();
 
     int findTotalPriceProductPriceIvent();
+
+    //    Первый метод будет возвращать продукт по айди  при этом его цена будет перевёрнута удалены все нули
+    List<Products> findIdPriceReverseDeleteZero(int id);
+
+    //Метод который будет возвращать все продукты по определённому диапазону и увеличить price назначение переданные через аргумент из каких продуктов нет выкидывать исключения
+    List<Products> findMaxMinAddPrice(int min, int max, int price);
+//    Создать метод который будет находить все продукты которые начинаются или заканчиваются на словосочетания переданные через аргумент этого метода в случае не нахождения утягивают исключения
+
+
+    //    Создать метод который будет находить общую сумму всех продуктов чья цена будет содержать три нуля в любом месте а в названии будет три или более цифр
+    int findTotalPriceProductPriceHaveThreeZero();
+
+    //    Создать метку который будет находить количество продуктов название первой половине которого есть четное количество цифр и возвращать это значения
+    int findAmountProductNameFirstPartHaveEven();
+
+    List<Products> findByFirstLast(String first, String last);
 }
